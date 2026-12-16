@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CodeSkill Institute - Learn HTML, CSS, JavaScript and build professional frontend projects.">
+<title>CodeSkill Institute | Learn. Build. Grow.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+    --primary:#635bff;
+    --secondary:#8b5cf6;
+    --dark:#111827;
+    --text:#667085;
+    --light:#f7f8ff;
+    --white:#fff;
+    --border:#e8eaf2;
+    --shadow:0 12px 35px rgba(31,41,55,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--dark);background:#fff}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:90%;max-width:1200px;margin:auto}
+section{padding:90px 0}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title span{color:var(--primary);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:2px}
+.section-title h2{font-size:36px;margin:12px 0}
+.section-title p{color:var(--text);line-height:1.7}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--primary);color:white;padding:14px 24px;border:0;border-radius:9px;font-weight:700;transition:.3s}
+.btn:hover{background:#4b42e9;transform:translateY(-3px);box-shadow:0 8px 20px #635bff40}
+.btn-outline{background:white;color:var(--primary);border:1px solid var(--primary)}
+.btn-outline:hover{color:white}
+header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);box-shadow:0 2px 15px #00000009}
+.navbar{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Poppins';font-size:23px;font-weight:800;color:var(--dark)}
+.logo i{color:var(--primary);margin-right:8px}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:14px;font-weight:600;transition:.2s}
+.nav-links a:hover{color:var(--primary)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;border:0;background:none;font-size:24px;color:var(--dark)}
+.hero{background:linear-gradient(120deg,#f3f1ff,#eef6ff);padding:85px 0;overflow:hidden}
+.hero-content{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
+.hero-tag{display:inline-block;padding:9px 16px;border-radius:30px;background:#fff;color:var(--primary);font-size:13px;font-weight:700;margin-bottom:20px}
+.hero h1{font-size:51px;line-height:1.2;margin-bottom:22px;letter-spacing:-2px}
+.hero h1 span{color:var(--primary)}
+.hero p{font-size:16px;color:var(--text);line-height:1.9;margin-bottom:28px;max-width:520px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.hero-image{position:relative}
+.hero-image img{width:100%;border-radius:25px;box-shadow:var(--shadow)}
+.floating-card{position:absolute;background:white;padding:15px 19px;border-radius:13px;box-shadow:var(--shadow);font-size:13px;font-weight:700}
+.floating-card i{color:#22c55e;margin-right:7px}
+.card-one{top:15%;left:-35px}
+.card-two{bottom:12%;right:-20px}
+.stats{background:white;display:grid;grid-template-columns:repeat(4,1fr);padding:32px;border-radius:15px;box-shadow:var(--shadow);margin-top:-35px;position:relative;z-index:2}
+.stat{text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border:0}
+.stat h3{font-size:29px;color:var(--primary)}
+.stat p{font-size:13px;color:var(--text);margin-top:5px}
+.courses-section{background:white}
+.course-tools{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:30px}
+.search-box{border:1px solid var(--border);padding:12px 16px;border-radius:9px;display:flex;gap:10px;min-width:250px}
+.search-box input{border:0;outline:0;width:100%}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filter-btn{padding:10px 16px;border:1px solid var(--border);border-radius:8px;background:white;font-size:13px;font-weight:600}
+.filter-btn.active,.filter-btn:hover{background:var(--primary);color:white;border-color:var(--primary)}
+.course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.course-card{border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:.3s;background:white}
+.course-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.course-img{height:190px;position:relative;overflow:hidden;background:#eee}
+.course-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.course-card:hover .course-img img{transform:scale(1.06)}
+.course-level{position:absolute;top:15px;left:15px;background:white;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.course-info{padding:21px}
+.course-info h3{font-size:18px;margin-bottom:10px}
+.course-info p{color:var(--text);font-size:13px;line-height:1.7;min-height:45px}
+.course-meta{display:flex;justify-content:space-between;color:var(--text);font-size:12px;margin:17px 0}
+.course-bottom{border-top:1px solid var(--border);padding-top:15px;display:flex;justify-content:space-between;align-items:center}
+.price{font-size:20px;font-weight:800;color:var(--primary)}
+.price del{font-size:12px;color:#999;font-weight:400}
+.small-btn{padding:10px 13px;font-size:12px}
+.features{background:var(--light)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.feature-card{background:white;padding:30px;border-radius:14px;transition:.3s}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.feature-icon{width:55px;height:55px;background:#eeedff;color:var(--primary);display:grid;place-items:center;border-radius:12px;font-size:23px;margin-bottom:20px}
+.feature-card h3{font-size:18px;margin-bottom:10px}
+.feature-card p{font-size:14px;color:var(--text);line-height:1.8}
+.projects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.project-card{border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:.3s}
+.project-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.project-card img{width:100%;height:155px;object-fit:cover}
+.project-info{padding:17px}
+.project-info h3{font-size:16px;margin-bottom:9px}
+.project-info p{font-size:12px;color:var(--text);line-height:1.6}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}
+.tags span{background:#f0efff;color:var(--primary);padding:5px 8px;border-radius:5px;font-size:10px;font-weight:700}
+.project-link{font-size:12px;color:var(--primary);font-weight:700}
+.about{background:var(--light)}
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-content img{width:100%;border-radius:20px}
+.about-content h2{font-size:35px;margin:13px 0 18px}
+.about-content p{color:var(--text);line-height:1.9;margin-bottom:17px;font-size:14px}
+.about-list{list-style:none;margin:22px 0}
+.about-list li{margin:13px 0;font-size:14px;font-weight:600}
+.about-list i{color:#22c55e;margin-right:10px}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testimonial{border:1px solid var(--border);border-radius:14px;padding:25px}
+.stars{color:#fbbf24;margin-bottom:15px}
+.testimonial p{font-size:14px;color:var(--text);line-height:1.8}
+.student{display:flex;align-items:center;gap:13px;margin-top:20px}
+.student img{width:45px;height:45px;border-radius:50%;object-fit:cover}
+.student h4{font-size:13px}
+.student span{font-size:11px;color:var(--text)}
+.cta{background:linear-gradient(110deg,#635bff,#9875ff);color:white;text-align:center;border-radius:20px;padding:55px 20px}
+.cta h2{font-size:34px;margin-bottom:12px}
+.cta p{opacity:.9;margin-bottom:25px}
+.cta .btn{background:white;color:var(--primary)}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.contact-info h3{font-size:25px;margin-bottom:15px}
+.contact-info p{color:var(--text);line-height:1.8;margin-bottom:25px}
+.contact-item{display:flex;gap:15px;margin:23px 0;align-items:center}
+.contact-item i{background:#eeedff;color:var(--primary);width:43px;height:43px;border-radius:10px;display:grid;place-items:center}
+.contact-item span{font-size:13px;color:var(--text)}
+.contact-item strong{display:block;color:var(--dark);margin-bottom:5px}
+.contact-form{padding:30px;border:1px solid var(--border);border-radius:15px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:13px;border:1px solid var(--border);border-radius:8px;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--primary)}
+.form-group textarea{height:120px;resize:vertical}
+footer{background:#111827;color:white;padding:60px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer .logo{color:white}
+.footer-col p{font-size:13px;color:#9ca3af;line-height:1.8;margin-top:17px}
+.footer-col h3{font-size:16px;margin-bottom:20px}
+.footer-col a{display:block;color:#9ca3af;font-size:13px;margin:13px 0}
+.footer-col a:hover{color:white}
+.socials{display:flex;gap:12px;margin-top:20px}
+.socials a{width:35px;height:35px;background:#252e40;border-radius:8px;display:grid;place-items:center;margin:0}
+.copyright{border-top:1px solid #293345;text-align:center;padding-top:20px;color:#9ca3af;font-size:12px}
+
+/* Modals */
+.modal{position:fixed;inset:0;background:#111827a8;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:white;width:100%;max-width:530px;max-height:90vh;overflow-y:auto;border-radius:16px;padding:30px;position:relative}
+.close-modal{position:absolute;right:20px;top:18px;border:0;background:#f1f1f1;width:32px;height:32px;border-radius:50%;font-size:18px}
+.modal-content h2{font-size:23px;margin-bottom:10px}
+.modal-content>p{color:var(--text);font-size:13px;line-height:1.7;margin-bottom:20px}
+.detail-list{padding:0 0 15px 20px;color:var(--text);font-size:13px;line-height:2}
+.modal-price{font-size:25px;font-weight:800;color:var(--primary);margin:15px 0}
+.cart-icon{position:relative}
+.cart-count{position:absolute;top:-9px;right:-10px;background:#ef4444;color:white;font-size:10px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center}
+.cart-item{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+.notice{font-size:12px;background:#fff7e6;color:#9a6700;padding:12px;border-radius:8px;margin:15px 0;line-height:1.6}
+.dashboard-progress{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0}
+.dashboard-progress div{height:100%;background:var(--primary)}
+.empty{text-align:center;padding:25px;color:var(--text)}
+.empty i{font-size:35px;margin-bottom:12px;color:#aaa;display:block}
+
+@media(max-width:950px){
+.nav-links{gap:14px}
+.nav-links a{font-size:12px}
+.hero h1{font-size:40px}
+.course-grid{grid-template-columns:repeat(2,1fr)}
+.projects-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+section{padding:65px 0}
+.navbar{height:68px}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:68px;left:0;width:100%;background:white;flex-direction:column;padding:25px;box-shadow:var(--shadow)}
+.nav-links.show{display:flex}
+.nav-actions .btn{padding:10px 12px;font-size:12px}
+.hero{padding:60px 0}
+.hero-content,.about-content,.contact-grid{grid-template-columns:1fr}
+.hero h1{font-size:37px}
+.hero-image{margin:20px 10px}
+.floating-card{font-size:11px}
+.stats{grid-template-columns:repeat(2,1fr);gap:25px}
+.stat:nth-child(2){border:0}
+.section-title h2{font-size:28px}
+.course-grid,.feature-grid,.testimonial-grid{grid-template-columns:1fr}
+.projects-grid{grid-template-columns:repeat(2,1fr)}
+.about-content{gap:30px}
+.about-content h2{font-size:29px}
+.cta h2{font-size:27px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:25px}
+}
+@media(max-width:430px){
+.projects-grid{grid-template-columns:1fr}
+.hero h1{font-size:32px}
+.nav-actions .btn-outline{display:none}
+.course-tools{flex-direction:column}
+.search-box{width:100%}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+<a href="#home" class="logo"><i class="fa-solid fa-code"></i>Code<span>Skill</span></a>
+
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#projects">Projects</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+<a href="#" onclick="openModal('loginModal')">Login</a>
+</nav>
+
+<div class="nav-actions">
+<button class="btn btn-outline" onclick="openCart()"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
+<button class="btn" onclick="openModal('loginModal')">Join Now</button>
+<button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+</div>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-content">
+<div>
+<div class="hero-tag"><i class="fa-solid fa-star"></i> Learn Skills That Build Your Future</div>
+<h1>Learn Coding.<br>Build <span>Projects.</span><br>Create Your Future.</h1>
+<p>Start your coding journey with CodeSkill Institute. Learn HTML, CSS and JavaScript through practical lessons and build real-world websites.</p>
+<div class="hero-buttons">
+<a href="#courses" class="btn">Explore Courses <i class="fa-solid fa-arrow-right"></i></a>
+<a href="#about" class="btn btn-outline">Learn More</a>
+</div>
+</div>
+
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Students learning computer programming">
+<div class="floating-card card-one"><i class="fa-solid fa-circle-check"></i> Practical Learning</div>
+<div class="floating-card card-two"><i class="fa-solid fa-code"></i> Build Real Projects</div>
+</div>
+</div>
+</section>
+
+<div class="container">
+<div class="stats">
+<div class="stat"><h3>500+</h3><p>Happy Students</p></div>
+<div class="stat"><h3>12+</h3><p>Expert Courses</p></div>
+<div class="stat"><h3>50+</h3><p>Projects</p></div>
+<div class="stat"><h3>95%</h3><p>Practical Learning</p></div>
+</div>
+</div>
+
+<section class="courses-section" id="courses">
+<div class="container">
+<div class="section-title">
+<span>Our Courses</span>
+<h2>Explore Our Popular Courses</h2>
+<p>Choose the right course and start building your future in web development.</p>
+</div>
+
+<div class="course-tools">
+<div class="search-box"><input type="text" id="courseSearch" placeholder="Search courses..."></div>
+<div class="filters">
+<button class="filter-btn active" data-filter="All">All Courses</button>
+<button class="filter-btn" data-filter="Beginner">Beginner</button>
+<button class="filter-btn" data-filter="Intermediate">Intermediate</button>
+</div>
+</div>
+
+<div class="course-grid" id="courseGrid"></div>
+</div>
+</section>
+
+<section class="features">
+<div class="container">
+<div class="section-title">
+<span>Why Choose Us</span>
+<h2>Learn Better, Build Smarter</h2>
+<p>Everything you need to become a confident frontend developer.</p>
+</div>
+
+<div class="feature-grid">
+<div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-laptop-code"></i></div><h3>Practical Learning</h3><p>Learn by creating real websites and applications instead of only studying theory.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-user-graduate"></i></div><h3>Beginner Friendly</h3><p>Start from the basics with easy explanations and structured lessons.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-certificate"></i></div><h3>Project Based Learning</h3><p>Build practical projects that demonstrate your frontend development skills.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-clock"></i></div><h3>Flexible Learning</h3><p>Learn at your own pace and practice whenever you have time.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-code"></i></div><h3>Modern Technologies</h3><p>Learn HTML5, CSS3, JavaScript and modern responsive design techniques.</p></div>
+<div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-headset"></i></div><h3>Learning Support</h3><p>Get guidance and support as you work through your learning journey.</p></div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+<div class="section-title">
+<span>Student Projects</span>
+<h2>Build Real World Projects</h2>
+<p>Practice your skills by creating beautiful and functional frontend projects.</p>
+</div>
+
+<div class="projects-grid">
+<div class="project-card">
+<img src="https://media.istockphoto.com/id/2122148349/photo/writing-an-exam-at-the-university.jpg?s=612x612&w=0&k=20&c=LgVzLcd_cxNDQrolZFFqg7AIQnTd_xBrvdWfr-eVoK8=" alt="Portfolio website">
+<div class="project-info"><h3>Personal Portfolio</h3><p>Create your own professional portfolio website.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#" onclick="projectInfo('Personal Portfolio')" class="project-link">View Project Details →</a></div>
+</div>
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600" alt="Restaurant website">
+<div class="project-info"><h3>Restaurant Website</h3><p>Build a responsive restaurant landing page.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#" onclick="projectInfo('Restaurant Website')" class="project-link">View Project Details →</a></div>
+</div>
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" alt="Ecommerce project">
+<div class="project-info"><h3>E-Commerce UI</h3><p>Design a modern online shopping interface.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#" onclick="projectInfo('E-Commerce UI')" class="project-link">View Project Details →</a></div>
+</div>
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600" alt="Login interface">
+<div class="project-info"><h3>Login Page</h3><p>Create an attractive login and registration interface.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#" onclick="projectInfo('Login Page')" class="project-link">View Project Details →</a></div>
+</div>
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Calculator project">
+<div class="project-info"><h3>Calculator App</h3><p>Build an interactive calculator using JavaScript.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#" onclick="projectInfo('Calculator App')" class="project-link">View Project Details →</a></div>
+</div>
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600" alt="Weather project">
+<div class="project-info"><h3>Weather App</h3><p>Create a weather application using a weather API.</p><div class="tags"><span>HTML</span><span>CSS</span><span>API</span></div><a href="#" onclick="projectInfo('Weather App')" class="project-link">View Project Details →</a></div>
+</div>
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600" alt="Todo list">
+<div class="project-info"><h3>To-Do List</h3><p>Manage daily tasks with an interactive application.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#" onclick="projectInfo('To-Do List')" class="project-link">View Project Details →</a></div>
+</div>
+<div class="project-card">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Landing page">
+<div class="project-info"><h3>Landing Page</h3><p>Design an attractive modern business landing page.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#" onclick="projectInfo('Landing Page')" class="project-link">View Project Details →</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-content">
+<div><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900" alt="Students learning together"></div>
+<div>
+<span style="color:var(--primary);font-weight:800;font-size:13px">ABOUT OUR INSTITUTE</span>
+<h2>We Help Students Become Future Developers</h2>
+<p>CodeSkill Institute is a learning platform focused on practical computer education. Our goal is to help students understand web development and gain confidence through real-world projects.</p>
+<p>We believe that the best way to learn coding is to write code, solve problems and build something meaningful.</p>
+<ul class="about-list">
+<li><i class="fa-solid fa-circle-check"></i> Beginner to advanced courses</li>
+<li><i class="fa-solid fa-circle-check"></i> Practical project-based learning</li>
+<li><i class="fa-solid fa-circle-check"></i> HTML, CSS and JavaScript training</li>
+<li><i class="fa-solid fa-circle-check"></i> Responsive website development</li>
+</ul>
+<a href="#courses" class="btn">Explore Courses</a>
+</div>
+</div>
+</section>
+
+<section id="testimonials">
+<div class="container">
+<div class="section-title">
+<span>Testimonials</span>
+<h2>What Students Say</h2>
+<p>Discover how practical learning helps students improve their skills.</p>
+</div>
+<div class="testimonial-grid">
+<div class="testimonial"><div class="stars">★★★★★</div><p>"The HTML and CSS lessons helped me understand website design. I enjoyed building my first portfolio project."</p><div class="student"><img src="https://i.pravatar.cc/100?img=47" alt="Student"><div><h4>Priya Sharma</h4><span>Frontend Student</span></div></div></div>
+<div class="testimonial"><div class="stars">★★★★★</div><p>"The JavaScript course made programming easier to understand. The practical exercises were very helpful."</p><div class="student"><img src="https://i.pravatar.cc/100?img=12" alt="Student"><div><h4>Rahul Verma</h4><span>Web Development Student</span></div></div></div>
+<div class="testimonial"><div class="stars">★★★★★</div><p>"I learned how to create responsive websites and enjoyed working on real-world frontend projects."</p><div class="student"><img src="https://i.pravatar.cc/100?img=44" alt="Student"><div><h4>Anjali Singh</h4><span>Frontend Student</span></div></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta">
+<h2>Ready to Start Your Coding Journey?</h2>
+<p>Choose your course, learn new skills and build your first project today.</p>
+<a href="#courses" class="btn">Get Started Now <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="section-title">
+<span>Get In Touch</span>
+<h2>Contact Our Institute</h2>
+<p>Have questions about our courses? Send us a message.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Let's Talk About Your Future</h3>
+<p>We are here to help you choose the right course and begin your learning journey.</p>
+<div class="contact-item"><i class="fa-solid fa-envelope"></i><div><strong>Email Address</strong><span>info@codeskill.com</span></div></div>
+<div class="contact-item"><i class="fa-solid fa-phone"></i><div><strong>Phone Number</strong><span>+91 98765 43210</span></div></div>
+<div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><strong>Our Location</strong><span>Your City, India</span></div></div>
+</div>
+<form class="contact-form" id="contactForm">
+<div class="form-group"><label>Your Name</label><input type="text" required placeholder="Enter your name"></div>
+<div class="form-group"><label>Email Address</label><input type="email" required placeholder="Enter your email"></div>
+<div class="form-group"><label>Subject</label><input type="text" required placeholder="Enter subject"></div>
+<div class="form-group"><label>Your Message</label><textarea required placeholder="Write your message..."></textarea></div>
+<button type="submit" class="btn">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<a href="#home" class="logo"><i class="fa-solid fa-code"></i>Code<span>Skill</span></a>
+<p>Learn coding, build real-world projects and create your future with CodeSkill Institute.</p>
+<div class="socials">
+<a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+<a href="#"><i class="fa-brands fa-instagram"></i></a>
+<a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+<a href="#"><i class="fa-brands fa-youtube"></i></a>
+</div>
+</div>
+<div class="footer-col"><h3>Quick Links</h3><a href="#home">Home</a><a href="#courses">Courses</a><a href="#projects">Projects</a><a href="#about">About Us</a></div>
+<div class="footer-col"><h3>Our Courses</h3><a href="#courses">HTML Fundamentals</a><a href="#courses">CSS Complete</a><a href="#courses">JavaScript</a><a href="#courses">Frontend Development</a></div>
+<div class="footer-col"><h3>Support</h3><a href="#contact">Contact Us</a><a href="#contact">Help Center</a><a href="#contact">Privacy Policy</a><a href="#contact">Terms & Conditions</a></div>
+</div>
+<div class="copyright">© 2026 CodeSkill Institute. All Rights Reserved.</div>
+</div>
+</footer>
+
+<!-- Course Details Modal -->
+<div class="modal" id="courseModal">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('courseModal')">×</button>
+<div id="courseDetails"></div>
+</div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('loginModal')">×</button>
+<h2 id="authTitle">Welcome Back!</h2>
+<p id="authDescription">Login to access your student dashboard.</p>
+<form id="authForm">
+<div class="form-group" id="nameGroup" style="display:none"><label>Full Name</label><input id="studentName" type="text" placeholder="Your name"></div>
+<div class="form-group"><label>Email Address</label><input id="studentEmail" type="email" required placeholder="Your email"></div>
+<div class="form-group"><label>Password</label><input id="studentPassword" type="password" required minlength="6" placeholder="Password"></div>
+<div class="form-group" id="confirmGroup" style="display:none"><label>Confirm Password</label><input id="confirmPassword" type="password" placeholder="Confirm password"></div>
+<button class="btn" type="submit" style="width:100%" id="authSubmit">Login</button>
+</form>
+<p style="margin-top:20px;text-align:center"><span id="switchText">Don't have an account?</span> <a href="#" id="switchAuth" style="color:var(--primary);font-weight:700">Register</a></p>
+<div class="notice">Demo frontend only. Real student authentication requires a secure backend.</div>
+</div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal" id="cartModal">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('cartModal')">×</button>
+<h2><i class="fa-solid fa-shopping-cart"></i> Your Cart</h2>
+<p>Review your selected courses.</p>
+<div id="cartItems"></div>
+<div id="cartTotal" class="modal-price"></div>
+<button class="btn" style="width:100%" onclick="checkout()">Continue to Checkout</button>
+<div class="notice">Checkout is a frontend demonstration. No real payment is processed.</div>
+</div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal" id="checkoutModal">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('checkoutModal')">×</button>
+<h2>Course Checkout</h2>
+<p>Enter your details to review your order.</p>
+<div id="checkoutSummary"></div>
+<form id="checkoutForm">
+<div class="form-group"><label>Full Name</label><input required id="checkoutName" placeholder="Enter your name"></div>
+<div class="form-group"><label>Email Address</label><input type="email" required id="checkoutEmail" placeholder="Enter your email"></div>
+<div class="form-group"><label>Payment Method</label><select id="paymentMethod"><option>Online Payment (Integration Required)</option><option>Contact Institute</option></select></div>
+<button class="btn" type="submit" style="width:100%">Submit Enrollment Request</button>
+</form>
+<div class="notice">This demo does not accept payments or create real enrollments. Connect a secure backend and payment gateway for production.</div>
+</div>
+</div>
+
+<!-- Dashboard Modal -->
+<div class="modal" id="dashboardModal">
+<div class="modal-content">
+<button class="close-modal" onclick="closeModal('dashboardModal')">×</button>
+<h2>Student Dashboard</h2>
+<p id="dashboardWelcome">Welcome to your learning dashboard.</p>
+<div id="dashboardCourses"></div>
+<button class="btn btn-outline" onclick="logout()" style="width:100%;margin-top:20px">Logout</button>
+</div>
+</div>
+
+<script>
+// Course data
+const courses=[
+{id:1,title:"HTML Fundamentals",category:"Beginner",duration:"4 Weeks",level:"Beginner",price:999,old:1499,icon:"fa-brands fa-html5",color:"#f06529",description:"Learn the building blocks of the web with HTML5.",learn:["HTML structure and elements","Forms, tables and semantic HTML","Images, links and multimedia","Build your first webpage"]},
+{id:2,title:"CSS Complete Course",category:"Beginner",duration:"6 Weeks",level:"Beginner",price:1499,old:1999,icon:"fa-brands fa-css3-alt",color:"#2965f1",description:"Master modern CSS, styling and responsive layouts.",learn:["CSS selectors and properties","Flexbox and CSS Grid","Responsive web design","Animations and transitions"]},
+{id:3,title:"JavaScript for Beginners",category:"Intermediate",duration:"8 Weeks",level:"Intermediate",price:1999,old:2499,icon:"fa-brands fa-js",color:"#d9a400",description:"Make websites interactive with JavaScript.",learn:["JavaScript variables and functions","DOM manipulation","Events and conditions","Build interactive applications"]},
+{id:4,title:"Complete Frontend Development",category:"Intermediate",duration:"12 Weeks",level:"Intermediate",price:3999,old:4999,icon:"fa-solid fa-code",color:"#635bff",description:"Learn HTML, CSS and JavaScript in one complete course.",learn:["Complete HTML5","Advanced CSS3","JavaScript fundamentals","Build 5 practical projects"]},
+{id:5,title:"Responsive Website Development",category:"Intermediate",duration:"5 Weeks",level:"Intermediate",price:1799,old:2299,icon:"fa-solid fa-mobile-screen",color:"#16a085",description:"Build beautiful websites for mobile, tablet and desktop.",learn:["Mobile-first design","Media queries","Responsive layouts","Cross-device testing"]},
+{id:6,title:"Frontend Project Development",category:"Intermediate",duration:"8 Weeks",level:"Intermediate",price:2499,old:2999,icon:"fa-solid fa-laptop-code",color:"#8b5cf6",description:"Practice frontend skills by creating real-world projects.",learn:["Portfolio website","E-commerce UI","Weather application","Interactive JavaScript apps"]}
+];
+
+let cart=JSON.parse(localStorage.getItem("csCart")||"[]");
+let currentUser=JSON.parse(localStorage.getItem("csUser")||"null");
+let isRegister=false;
+
+const courseGrid=document.getElementById("courseGrid");
+
+function renderCourses(filter="All",search=""){
+const filtered=courses.filter(c=>(filter==="All"||c.category===filter)&&c.title.toLowerCase().includes(search.toLowerCase()));
+courseGrid.innerHTML=filtered.map(c=>`
+<div class="course-card">
+<div class="course-img" style="display:grid;place-items:center;background:linear-gradient(135deg,${c.color}20,${c.color}40)">
+<div style="font-size:90px;color:${c.color}"><i class="${c.icon}"></i></div>
+<span class="course-level">${c.level}</span>
+</div>
+<div class="course-info">
+<h3>${c.title}</h3>
+<p>${c.description}</p>
+<div class="course-meta"><span><i class="fa-regular fa-clock"></i> ${c.duration}</span><span><i class="fa-solid fa-signal"></i> ${c.level}</span></div>
+<div class="course-bottom">
+<div class="price">₹${c.price.toLocaleString("en-IN")} <del>₹${c.old.toLocaleString("en-IN")}</del></div>
+<button class="btn small-btn" onclick="addToCart(${c.id})"><i class="fa-solid fa-cart-plus"></i> Buy Now</button>
+</div>
+<button class="btn btn-outline small-btn" style="width:100%;margin-top:12px" onclick="showCourse(${c.id})">View Details</button>
+</div>
+</div>`).join("");
+if(!filtered.length)courseGrid.innerHTML='<div class="empty" style="grid-column:1/-1">No courses found. Try another search.</div>';
+}
+
+renderCourses();
+
+document.querySelectorAll(".filter-btn").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+renderCourses(btn.dataset.filter,document.getElementById("courseSearch").value);
+});
+});
+
+document.getElementById("courseSearch").addEventListener("input",e=>{
+const active=document.querySelector(".filter-btn.active");
+renderCourses(active.dataset.filter,e.target.value);
+});
+
+function showCourse(id){
+const c=courses.find(x=>x.id===id);
+document.getElementById("courseDetails").innerHTML=`
+<h2>${c.title}</h2>
+<p>${c.description}</p>
+<div class="modal-price">₹${c.price.toLocaleString("en-IN")} <del style="font-size:14px;color:#999">₹${c.old.toLocaleString("en-IN")}</del></div>
+<p><strong>Duration:</strong> ${c.duration} &nbsp; | &nbsp; <strong>Level:</strong> ${c.level}</p>
+<h3 style="font-size:16px;margin:20px 0 10px">What You Will Learn</h3>
+<ul class="detail-list">${c.learn.map(x=>`<li>${x}</li>`).join("")}</ul>
+<button class="btn" style="width:100%" onclick="addToCart(${c.id});closeModal('courseModal')">Enroll / Buy Course</button>
+<div class="notice">Course content and lessons require a backend or learning management system.</div>`;
+openModal("courseModal");
+}
+
+function saveCart(){
+localStorage.setItem("csCart",JSON.stringify(cart));
+document.getElementById("cartCount").textContent=cart.length;
+}
+saveCart();
+
+function addToCart(id){
+if(cart.includes(id)){alert("This course is already in your cart.");return;}
+cart.push(id);
+saveCart();
+alert("Course added to your cart!");
+}
+
+function openCart(){
+const box=document.getElementById("cartItems");
+if(!cart.length){
+box.innerHTML='<div class="empty"><i class="fa-solid fa-cart-shopping"></i>Your cart is empty.</div>';
+document.getElementById("cartTotal").textContent="";
+}else{
+box.innerHTML=cart.map(id=>{
+let c=courses.find(x=>x.id===id);
+return `<div class="cart-item"><span>${c.title}</span><strong>₹${c.price.toLocaleString("en-IN")} <button onclick="removeCart(${id})" style="border:0;color:red;background:none;margin-left:8px"><i class="fa-solid fa-trash"></i></button></strong></div>`;
+}).join("");
+let total=cart.reduce((sum,id)=>sum+courses.find(c=>c.id===id).price,0);
+document.getElementById("cartTotal").textContent="Total: ₹"+total.toLocaleString("en-IN");
+}
+openModal("cartModal");
+}
+
+function removeCart(id){
+cart=cart.filter(x=>x!==id);
+saveCart();
+openCart();
+}
+
+function checkout(){
+if(!cart.length){alert("Please add a course first.");return;}
+closeModal("cartModal");
+let total=cart.reduce((sum,id)=>sum+courses.find(c=>c.id===id).price,0);
+document.getElementById("checkoutSummary").innerHTML=`
+<div style="background:#f7f7ff;padding:15px;border-radius:10px;margin-bottom:20px">
+<strong>Selected Courses</strong>
+${cart.map(id=>`<p style="font-size:13px;margin-top:10px">${courses.find(c=>c.id===id).title} — ₹${courses.find(c=>c.id===id).price.toLocaleString("en-IN")}</p>`).join("")}
+<hr style="margin:12px 0;border:0;border-top:1px solid #ddd">
+<strong>Total: ₹${total.toLocaleString("en-IN")}</strong>
+</div>`;
+if(currentUser){
+document.getElementById("checkoutName").value=currentUser.name;
+document.getElementById("checkoutEmail").value=currentUser.email;
+}
+openModal("checkoutModal");
+}
+
+document.getElementById("checkoutForm").addEventListener("submit",e=>{
+e.preventDefault();
+alert("Your enrollment request has been prepared in this demo. No payment or actual enrollment has been completed. Connect a backend to process it.");
+});
+
+function projectInfo(name){
+alert(name+"\n\nThis is a frontend project idea. Students can build it using HTML, CSS and JavaScript.");
+}
+
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+
+document.querySelectorAll(".modal").forEach(m=>{
+m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("show")});
+});
+
+// Mobile navigation
+document.getElementById("menuBtn").addEventListener("click",()=>{
+document.getElementById("navLinks").classList.toggle("show");
+});
+document.querySelectorAll("#navLinks a").forEach(a=>{
+a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("show"));
+});
+
+// Authentication demo
+function setAuthMode(register){
+isRegister=register;
+document.getElementById("authTitle").textContent=register?"Create Your Account":"Welcome Back!";
+document.getElementById("authDescription").textContent=register?"Register to start your learning journey.":"Login to access your student dashboard.";
+document.getElementById("nameGroup").style.display=register?"block":"none";
+document.getElementById("confirmGroup").style.display=register?"block":"none";
+document.getElementById("studentName").required=register;
+document.getElementById("confirmPassword").required=register;
+document.getElementById("authSubmit").textContent=register?"Register":"Login";
+document.getElementById("switchText").textContent=register?"Already have an account?":"Don't have an account?";
+document.getElementById("switchAuth").textContent=register?"Login":"Register";
+}
+document.getElementById("switchAuth").addEventListener("click",e=>{
+e.preventDefault();setAuthMode(!isRegister);
+});
+
+document.getElementById("authForm").addEventListener("submit",e=>{
+e.preventDefault();
+const email=document.getElementById("studentEmail").value.trim();
+const password=document.getElementById("studentPassword").value;
+const name=document.getElementById("studentName").value.trim();
+
+if(isRegister){
+const confirm=document.getElementById("confirmPassword").value;
+if(password!==confirm){alert("Passwords do not match.");return;}
+if(password.length<6){alert("Password must be at least 6 characters.");return;}
+currentUser={name,email};
+localStorage.setItem("csUser",JSON.stringify(currentUser));
+alert("Demo account created successfully!");
+}else{
+if(currentUser&&currentUser.email===email){
+alert("Demo login successful!");
+}else{
+alert("No matching demo account found. Please register first.");
+return;
+}
+}
+closeModal("loginModal");
+showDashboard();
+});
+
+function showDashboard(){
+if(!currentUser)return;
+document.getElementById("dashboardWelcome").textContent="Welcome, "+currentUser.name+"!";
+let purchased=cart.map(id=>courses.find(c=>c.id===id));
+document.getElementById("dashboardCourses").innerHTML=purchased.length?purchased.map(c=>`
+<div style="padding:15px;border:1px solid var(--border);border-radius:10px;margin:12px 0">
+<strong>${c.title}</strong>
+<p style="font-size:12px;color:var(--text);margin-top:7px">Enrollment request in cart: Not yet purchased</p>
+<div class="dashboard-progress"><div style="width:0%"></div></div>
+<small style="color:var(--text)">0% progress</small>
+</div>`).join(""):'<div class="empty">No courses yet. Explore our courses to get started.</div>';
+openModal("dashboardModal");
+}
+
+function logout(){
+currentUser=null;
+localStorage.removeItem("csUser");
+closeModal("dashboardModal");
+alert("You have logged out.");
+}
+
+document.getElementById("contactForm").addEventListener("submit",e=>{
+e.preventDefault();
+alert("Thank you for contacting us! This demo form does not send messages to a server.");
+e.target.reset();
+});
+
+// Dashboard link through login navigation
+document.querySelector('a[href="#"]')?.addEventListener("click",function(e){
+if(this.textContent.trim()==="Login"){
+e.preventDefault();
+if(currentUser)showDashboard();
+else{setAuthMode(false);openModal("loginModal");}
+}
+});
+</script>
+
+</body>
+</html>
